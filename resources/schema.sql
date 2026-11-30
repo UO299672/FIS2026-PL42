@@ -81,7 +81,7 @@ CREATE TABLE Recibo (
     importe REAL NOT NULL,
     cuenta_bancaria TEXT,
     fecha_emision DATE NOT NULL,
-    estado TEXT NOT NULL DEFAULT 'emitido' CHECK (estado IN ('emitido')),
+    estado TEXT NOT NULL DEFAULT 'emitido' CHECK (estado IN ('emitido', 'cobrado', 'devuelto')),
     FOREIGN KEY (id_remesa) REFERENCES Remesa(id_remesa),
     FOREIGN KEY (id_inscripcion) REFERENCES Inscripcion(id_inscripcion)
 );

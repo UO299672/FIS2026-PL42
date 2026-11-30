@@ -74,3 +74,31 @@ INSERT INTO Inscripcion (id_inscripcion, id_persona, id_actividad, estado, fecha
 (20, 4, 11,'confirmada', '2026-08-30 10:30:00'),
 (21, 5, 11,'confirmada', '2026-08-30 10:40:00'),
 (22, 6, 11,'en espera',  '2026-09-09 11:00:00');
+
+
+-- Remesa de octubre de 2026 ya emitida (pruebas de consulta de recibos)
+-- La remesa de noviembre queda sin emitir para poder probar la emisión
+INSERT INTO Remesa (id_remesa, anio, mes, fecha_emision) VALUES
+(1, 2026, 10, '2026-10-01');
+
+-- estado: 'emitido' (pendiente de cobro), 'cobrado' o 'devuelto' (impagado)
+INSERT INTO Recibo (id_recibo, id_remesa, id_inscripcion, importe, cuenta_bancaria, fecha_emision, estado) VALUES
+(1,  1, 1,  20.00, 'ES9121000418450200051332', '2026-10-01', 'cobrado'),
+(2,  1, 2,  20.00, 'ES7921000813610123456789', '2026-10-01', 'cobrado'),
+(3,  1, 3,  20.00, 'ES6000491500051234567892', '2026-10-01', 'devuelto'),
+(4,  1, 5,  20.00, 'ES9121000418450200051332', '2026-10-01', 'cobrado'),
+(5,  1, 6,  20.00, 'ES4801822370420201234567', '2026-10-01', 'cobrado'),
+(6,  1, 7,  20.00, 'ES7921000813610123456789', '2026-10-01', 'cobrado'),
+(7,  1, 8,  30.00, 'ES2914650100722030876293', '2026-10-01', 'devuelto'),
+(8,  1, 10, 15.00, 'ES9121000418450200051332', '2026-10-01', 'cobrado'),
+(9,  1, 11, 15.00, 'ES7921000813610123456789', '2026-10-01', 'cobrado'),
+(10, 1, 12, 15.00, 'ES6000491500051234567892', '2026-10-01', 'emitido'),
+(11, 1, 13, 15.00, 'ES1720852066623456789011', '2026-10-01', 'cobrado'),
+(12, 1, 14, 15.00, 'ES4801822370420201234567', '2026-10-01', 'cobrado'),
+(13, 1, 15, 25.00, 'ES5520385778983000760236', '2026-10-01', 'emitido'),
+(14, 1, 16, 28.00, 'ES2914650100722030876293', '2026-10-01', 'devuelto'),
+(15, 1, 17, 40.00, 'ES3600750080390600013654', '2026-10-01', 'cobrado'),
+(16, 1, 18, 40.00, 'ES5520385778983000760236', '2026-10-01', 'emitido'),
+(17, 1, 19, 25.00, 'ES6000491500051234567892', '2026-10-01', 'cobrado'),
+(18, 1, 20, 12.00, 'ES1720852066623456789011', '2026-10-01', 'cobrado'),
+(19, 1, 21, 12.00, 'ES4801822370420201234567', '2026-10-01', 'cobrado');
