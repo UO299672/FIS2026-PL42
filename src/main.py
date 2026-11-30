@@ -16,6 +16,7 @@ from oferta.ofertaView import ofertaView
 from consulta.consultaView import consultaView
 from asignacion.asignacionView import asignacionView
 from remesa.remesaView import remesaView
+from demanda.demandaView import demandaView
 from recibos.recibosView import recibosView
 
 ROOT_DIR = os.path.dirname(SRC_DIR)
@@ -49,7 +50,8 @@ def main():
         print("7. Consultar actividades e inscripciones")
         print("8. Asignar una instalación a una actividad")
         print("9. Emitir la remesa mensual de recibos")
-        print("10. Consultar los recibos emitidos")
+        print("10. Comparar demanda de actividades con plazas ofertadas")
+        print("11. Consultar los recibos emitidos")
         print("0. Salir")
 
         choice = input("Seleccione una opción: ").strip()
@@ -100,6 +102,11 @@ def main():
             except Exception as e:
                 print(f"Error en el módulo de remesas: {e}")
         elif choice == '10':
+            try:
+                demandaView().run()
+            except Exception as e:
+                print(f"Error en módulo de análisis de demanda: {e}")
+        elif choice == '11':
             try:
                 recibosView().run()
             except Exception as e:
