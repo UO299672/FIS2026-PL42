@@ -18,6 +18,7 @@ from asignacion.asignacionView import asignacionView
 from remesa.remesaView import remesaView
 from demanda.demandaView import demandaView
 from recibos.recibosView import recibosView
+from ingresos.ingresosView import ingresosView
 
 ROOT_DIR = os.path.dirname(SRC_DIR)
 DB_PATH = os.path.join(ROOT_DIR, "CompanyDB.db")
@@ -52,6 +53,7 @@ def main():
         print("9. Emitir la remesa mensual de recibos")
         print("10. Comparar demanda de actividades con plazas ofertadas")
         print("11. Consultar los recibos emitidos")
+        print("12. Consultar los ingresos de las actividades")
         print("0. Salir")
 
         choice = input("Seleccione una opción: ").strip()
@@ -111,6 +113,11 @@ def main():
                 recibosView().run()
             except Exception as e:
                 print(f"Error en el módulo de consulta de recibos: {e}")
+        elif choice == '12':
+            try:
+                ingresosView().run()
+            except Exception as e:
+                print(f"Error en el módulo de consulta de ingresos: {e}")
         elif choice == '0':
             print("Saliendo del programa...\n")
             break
