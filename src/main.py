@@ -18,6 +18,7 @@ from asignacion.asignacionView import asignacionView
 from remesa.remesaView import remesaView
 from demanda.demandaView import demandaView
 from recibos.recibosView import recibosView
+from ajuste.ajusteView import ajusteView
 from ingresos.ingresosView import ingresosView
 
 ROOT_DIR = os.path.dirname(SRC_DIR)
@@ -53,7 +54,8 @@ def main():
         print("9. Emitir la remesa mensual de recibos")
         print("10. Comparar demanda de actividades con plazas ofertadas")
         print("11. Consultar los recibos emitidos")
-        print("12. Consultar los ingresos de las actividades")
+        print("12. Modificar o cancelar una actividad")
+        print("13. Consultar los ingresos de las actividades")
         print("0. Salir")
 
         choice = input("Seleccione una opción: ").strip()
@@ -114,6 +116,11 @@ def main():
             except Exception as e:
                 print(f"Error en el módulo de consulta de recibos: {e}")
         elif choice == '12':
+            try:
+                ajusteView().run()
+            except Exception as e:
+                print(f"Error en el módulo de modificación/cancelación de actividades: {e}")
+        elif choice == '13':
             try:
                 ingresosView().run()
             except Exception as e:

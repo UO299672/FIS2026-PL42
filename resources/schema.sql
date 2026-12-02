@@ -51,6 +51,7 @@ CREATE TABLE Actividad (
     fecha_fin DATE,                                             -- último día en que se imparte
     precio_socio REAL NOT NULL DEFAULT 0,                       -- cuota mensual para socios
     precio_no_socio REAL NOT NULL DEFAULT 0,                    -- cuota mensual para no socios
+    estado TEXT NOT NULL DEFAULT 'activa' CHECK (estado IN ('activa', 'cancelada')),
     FOREIGN KEY (id_oferta) REFERENCES Oferta(id_oferta),
     FOREIGN KEY (id_categoria) REFERENCES Categoria(id_categoria),
     FOREIGN KEY (id_instalacion) REFERENCES Instalacion(id_instalacion)
