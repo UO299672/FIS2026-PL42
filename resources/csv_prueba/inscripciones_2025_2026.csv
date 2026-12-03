@@ -1,0 +1,11 @@
+dni_nie;nombre;actividad;nivel;dia;hora_inicio;hora_fin;estado;fecha_solicitud
+12345678A;Ana García;Natación;Inicial;1;09:00;10:00;confirmada;2025-08-26 10:00:00
+23456789B;Luis Pérez;Natación;Inicial;1;09:00;10:00;confirmada;2025-08-26 10:05:00
+34567890C;Marta Díaz;Natación;Inicial;1;09:00;10:00;en espera;2025-08-26 10:10:00
+99999991Z;Raúl Ortega;Yoga;Inicial;2;09:30;11:00;confirmada;2025-08-27 09:00:00
+12345678A;Ana García;Yoga;Inicial;2;09:30;11:00;confirmada;2025-08-27 09:10:00
+99999991Z;Raúl Ortega;Spinning;;1;19:00;20:00;confirmada;2025-08-28 12:00:00
+88888882Y;Irene Salas;Zumba;;3;19:00;20:00;confirmada;2025-08-28 12:05:00
+88888882Y;Irene Salas;Zumba;;3;19:00;20:00;cancelada;2025-09-01 08:00:00
+77777773X;Tomás Gil;Tenis;Avanzado;7;11:00;12:30;confirmada;2025-09-02 09:00:00
+X1234567L;Sofía Müller;Tenis;avanzado;7;11:00;12:30;en espera;2025-09-02 09:05:00
