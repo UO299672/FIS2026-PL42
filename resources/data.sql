@@ -102,3 +102,9 @@ INSERT INTO Recibo (id_recibo, id_remesa, id_inscripcion, importe, cuenta_bancar
 (17, 1, 19, 25.00, 'ES6000491500051234567892', '2026-10-01', 'cobrado'),
 (18, 1, 20, 12.00, 'ES1720852066623456789011', '2026-10-01', 'cobrado'),
 (19, 1, 21, 12.00, 'ES4801822370420201234567', '2026-10-01', 'cobrado');
+
+-- Resultado ya importado de la remesa de octubre (los recibos 'emitido' siguen pendientes:
+-- 10, 13 y 16, que pueden usarse para probar la importación del fichero de resultados)
+UPDATE Recibo SET fecha_resultado = '2026-10-06' WHERE estado IN ('cobrado', 'devuelto');
+UPDATE Recibo SET motivo_devolucion = 'Fondos insuficientes' WHERE id_recibo IN (3, 14);
+UPDATE Recibo SET motivo_devolucion = 'Cuenta cancelada' WHERE id_recibo = 7;

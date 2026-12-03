@@ -83,6 +83,8 @@ CREATE TABLE Recibo (
     cuenta_bancaria TEXT,
     fecha_emision DATE NOT NULL,
     estado TEXT NOT NULL DEFAULT 'emitido' CHECK (estado IN ('emitido', 'cobrado', 'devuelto')),
+    fecha_resultado DATE,                                       -- fecha de cobro/devolución indicada por el banco
+    motivo_devolucion TEXT,                                     -- solo si el recibo ha sido devuelto
     FOREIGN KEY (id_remesa) REFERENCES Remesa(id_remesa),
     FOREIGN KEY (id_inscripcion) REFERENCES Inscripcion(id_inscripcion)
 );

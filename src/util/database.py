@@ -72,3 +72,22 @@ class Database:
         except sqlite3.DatabaseError as e:
             logger.error("Error actualizando la base de datos %s", self.db_path, exc_info=True)
             raise UnexpectedException(str(e)) from e
+
+    def executeTransaction(self, statements):
+        """
+        Ejecuta varias sentencias de actualización en una única transacción:
+        o se aplican todas o, si alguna falla, no se aplica ninguna.
+        'statements' es una lista de tuplas (consulta, (argumentos...)).
+        Devuelve el número total de filas modificadas.
+        """
+        try:
+            with self._connect() as (conn, curs):
+                filas = 0
+                for query, args in statements:
+                    curs.execute(query, tuple(args))
+                    filas += curs.rowcount
+                conn.commit()
+                return filas
+        except sqlite3.DatabaseError as e:
+            logger.error("Error ejecutando una transacción en la base de datos %s", self.db_path, exc_info=True)
+            raise UnexpectedException(str(e)) from e
