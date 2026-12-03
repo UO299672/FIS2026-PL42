@@ -35,6 +35,20 @@ class Database:
             curs.close()
             conn.close()
 
+    @contextmanager
+    def transaction(self):
+        '''
+        Ejecuta varias operaciones en una única transacción: se confirman todas al salir del bloque
+        o ninguna si se produce una excepción. Devuelve el cursor.
+        '''
+        try:
+            with self._connect() as (conn, curs):
+                yield curs
+                conn.commit()
+        except sqlite3.DatabaseError as e:
+            logger.error("Error en una transacción sobre la base de datos %s", self.db_path, exc_info=True)
+            raise UnexpectedException(str(e)) from e
+
     def executeScript(self, name_file):
         try:
             with open(name_file, 'r', encoding='utf-8') as sql_file:

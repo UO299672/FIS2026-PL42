@@ -1,146 +1,89 @@
 from tabulate import tabulate
-from demanda.demandaModel import demandaModel
+
 from util.unexpectedException import UnexpectedException
-from util.validation import DIAS_SEMANA, ValidationError, validate_option
+from util.validation import DIAS_SEMANA
+from .demandaModel import demandaModel
 
 
 class demandaView:
-    def __init__(self, db_path="CompanyDB.db"):
-        self.model = demandaModel(db_path)
+    def __init__(self, db_name="CompanyDB.db"):
+        self.model = demandaModel(db_name)
 
     def run(self):
         try:
             self.consultar_demanda()
-        except UnexpectedException as e:
-            print(f"Error de acceso a la base de datos: {e}\n")
+        except UnexpectedException:
+            print("Error de acceso a la base de datos. Inténtelo de nuevo.\n")
 
     def consultar_demanda(self):
         print("\n==========================================")
-        print("    ANÁLISIS DE DEMANDA DE ACTIVIDADES    ")
+        print("   DEMANDA POR DÍA Y FRANJA HORARIA")
         print("==========================================")
 
-        # 1. Selección de una única oferta (actual o pasada/histórica)
-        ofertas = self.model.obtener_ofertas_disponibles()
+        ofertas = self.model.listar_ofertas()
         if not ofertas:
-            print("No hay ofertas actuales ni pasadas disponibles para consultar.")
+            print("No hay ofertas registradas.\n")
             return
 
-        print("\nOfertas (temporadas) disponibles:")
-        opciones_ofertas = []
-        for idx, oferta in enumerate(ofertas, start=1):
-            fechas = (
-                f"Socios: {oferta['apertura_socios']} a {oferta['cierre_socios']}"
-                if oferta["apertura_socios"] and oferta["cierre_socios"]
-                else "Histórica / Sin fechas definidas"
-            )
-            etiqueta = f"Temporada {oferta['anio']} ({oferta['tipo_temporada']}) - {fechas}"
-            opciones_ofertas.append(etiqueta)
-            print(f"  [{idx}] {etiqueta}")
+        print("\nOfertas:")
+        print(tabulate([[o["id_oferta"], o["anio"], o["actividades"]] for o in ofertas],
+                       headers=["ID", "Año", "Actividades"], tablefmt="grid"))
 
-        while True:
-            sel_oferta = input("\nSeleccione una oferta ('c' para cancelar): ").strip()
-            if sel_oferta.lower() == "c":
-                print("Operación cancelada.")
-                return
-            try:
-                validate_option(sel_oferta, opciones_ofertas)
-                oferta_elegida = ofertas[int(sel_oferta) - 1]
-                break
-            except ValidationError as e:
-                print(f"Error: {e}")
+        valor = input("\nIntroduzca el ID de la oferta ('c' para cancelar): ").strip()
+        if valor.lower() == 'c' or not valor:
+            print("Operación cancelada.\n")
+            return
+        if not valor.isdigit():
+            print("El ID de la oferta debe ser un número entero.\n")
+            return
+        oferta = self.model.obtener_oferta(int(valor))
+        if not oferta:
+            print("No existe ninguna oferta con ese ID.\n")
+            return
 
-        # 2. Filtro opcional por categoría
-        categorias = self.model.obtener_categorias()
+        categorias = self.model.listar_categorias()
+        print("\nCategorías disponibles (opcional):")
+        print("[0] Todas las categorías")
+        for c in categorias:
+            print(f"[{c['id_categoria']}] {c['nombre']}")
+        valor = input("Seleccione una categoría (0 o Enter = todas, 'c' para cancelar): ").strip()
+        if valor.lower() == 'c':
+            print("Operación cancelada.\n")
+            return
         id_categoria = None
-        nombre_categoria_filtro = "Todas"
-
-        if categorias:
-            print("\nFiltrar por categoría (Intro para ver todas):")
-            opciones_categorias = [cat["nombre"] for cat in categorias]
-            for idx, cat in enumerate(categorias, start=1):
-                print(f"  [{idx}] {cat['nombre']}")
-
-            while True:
-                sel_cat = input("Seleccione categoría (Intro para todas, 'c' para cancelar): ").strip()
-                if sel_cat.lower() == "c":
-                    print("Operación cancelada.")
-                    return
-                if not sel_cat:
-                    break
-                try:
-                    validate_option(sel_cat, opciones_categorias)
-                    cat_elegida = categorias[int(sel_cat) - 1]
-                    id_categoria = cat_elegida["id_categoria"]
-                    nombre_categoria_filtro = cat_elegida["nombre"]
-                    break
-                except ValidationError as e:
-                    print(f"Error: {e}")
-
-        # 3. Porcentaje mínimo configurable para baja demanda (por defecto 50 %)
-        while True:
-            pct_str = input(
-                "\nPorcentaje mínimo para baja demanda [Intro = 50 %] ('c' para cancelar): "
-            ).strip()
-            if pct_str.lower() == "c":
-                print("Operación cancelada.")
+        nombre_categoria = "Todas"
+        if valor and valor != "0":
+            categoria = next((c for c in categorias if str(c["id_categoria"]) == valor), None)
+            if categoria is None:
+                print("La categoría indicada no existe.\n")
                 return
-            if not pct_str:
-                porcentaje_minimo = 50.0
-                break
-            try:
-                porcentaje_minimo = float(pct_str.replace(",", "."))
-                if not 0 <= porcentaje_minimo <= 100:
-                    print("Error: El porcentaje debe estar entre 0 y 100.")
-                    continue
-                break
-            except ValueError:
-                print("Error: Debe introducir un valor numérico válido (ej: 50).")
+            id_categoria = categoria["id_categoria"]
+            nombre_categoria = categoria["nombre"]
 
-        # 4. Obtener y mostrar tabla ordenada de mayor a menor demanda
-        resultados = self.model.obtener_comparativa_demanda(
-            id_oferta=oferta_elegida["id_oferta"],
-            id_categoria=id_categoria,
-            porcentaje_minimo=porcentaje_minimo,
-        )
-
-        print(
-            f"\n--- COMPARATIVA DE DEMANDA | Temporada {oferta_elegida['anio']} "
-            f"| Categoría: {nombre_categoria_filtro} | Umbral baja demanda: < {porcentaje_minimo:.1f}% ---"
-        )
-
-        if not resultados:
-            print("No se encontraron actividades para la temporada y filtros seleccionados.")
+        demanda = self.model.consultar_demanda(oferta["id_oferta"], id_categoria)
+        if not demanda:
+            print(f"\nLa oferta {oferta['anio']} no tiene actividades programadas.\n")
             return
+        self._mostrar_demanda(oferta["anio"], nombre_categoria, demanda)
 
-        tabla = []
-        for act in resultados:
-            dia_nombre = DIAS_SEMANA[act["dia_actividad"] - 1]
-            nivel_txt = act["nivel"] if act["nivel"] else "Sin nivel"
-            porcentaje_txt = (
-                f"{act['porcentaje_demanda']:.2f} %"
-                if act["porcentaje_demanda"] is not None
-                else "N/A (0 plazas)"
-            )
+    def _mostrar_demanda(self, anio, categoria, demanda):
+        print(f"\n=== Demanda de la oferta {anio} - Categoría: {categoria} ===")
+        print("Demanda = inscripciones confirmadas + en espera. "
+              "Relación = demanda / plazas ofertadas.")
 
-            if act["clasificacion"] == "Alta demanda":
-                estado_txt = "ALTA DEMANDA"
-            elif act["clasificacion"] == "Baja demanda":
-                estado_txt = "BAJA DEMANDA"
-            else:
-                estado_txt = "Normal"
+        for dia, franjas in demanda.items():
+            print(f"\n{DIAS_SEMANA[dia - 1]}")
+            if all(f["sin_oferta"] for f in franjas):
+                print("  Sin oferta")
+                continue
+            filas = [self._fila(f) for f in franjas]
+            print(tabulate(filas, headers=["Franja", "Demanda", "Plazas", "Relación", "Observaciones"],
+                           tablefmt="grid"))
 
-            tabla.append(
-                {
-                    "ID": act["id_actividad"],
-                    "Actividad": f"{act['categoria']} ({nivel_txt})",
-                    "Horario": f"{dia_nombre} {act['hora_inicio']}-{act['hora_fin']}",
-                    "Plazas": act["plazas_ofertadas"],
-                    "Confirmadas": act["confirmadas"],
-                    "En espera": act["en_espera"],
-                    "Demanda total": act["demanda_total"],
-                    "Demanda/Plazas": porcentaje_txt,
-                    "Clasificación": estado_txt,
-                }
-            )
-
-        print(tabulate(tabla, headers="keys", tablefmt="grid"))
+    @staticmethod
+    def _fila(franja):
+        if franja["sin_oferta"]:
+            return [franja["franja"], "-", "-", "-", "SIN OFERTA"]
+        relacion = f"{franja['relacion']:.0%}" if franja["relacion"] is not None else "-"
+        observacion = {"mas": "MÁS DEMANDA", "menos": "MENOS DEMANDA"}.get(franja["destacada"], "")
+        return [franja["franja"], franja["demanda"], franja["plazas"], relacion, observacion]

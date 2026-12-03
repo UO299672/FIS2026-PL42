@@ -20,6 +20,8 @@ from demanda.demandaView import demandaView
 from recibos.recibosView import recibosView
 from ajuste.ajusteView import ajusteView
 from ingresos.ingresosView import ingresosView
+from demanda.demandaView import demandaView
+from importacion.importacionView import importacionView
 from resultados.resultadosView import resultadosView
 
 ROOT_DIR = os.path.dirname(SRC_DIR)
@@ -57,7 +59,9 @@ def main():
         print("11. Consultar los recibos emitidos")
         print("12. Modificar o cancelar una actividad")
         print("13. Consultar los ingresos de las actividades")
-        print("14. Importar el fichero de resultados del banco")
+        print("14. Consultar la demanda por día y franja horaria")
+        print("15. Importar inscripciones desde un fichero CSV")
+        print("16. Importar el fichero de resultados del banco")
         print("0. Salir")
 
         choice = input("Seleccione una opción: ").strip()
@@ -128,6 +132,16 @@ def main():
             except Exception as e:
                 print(f"Error en el módulo de consulta de ingresos: {e}")
         elif choice == '14':
+            try:
+                demandaView().run()
+            except Exception as e:
+                print(f"Error en la consulta de demanda: {e}")
+        elif choice == '15':
+            try:
+                importacionView(DB_PATH).run()
+            except Exception as e:
+                print(f"Error en la importación del fichero CSV: {e}")
+        elif choice == '16':
             try:
                 resultadosView().run()
             except Exception as e:

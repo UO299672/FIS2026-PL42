@@ -1,0 +1,4 @@
+dni_nie;nombre;actividad;nivel;dia;hora_inicio;hora_fin;estado;fecha_solicitud
+12345678A;Ana García;Natación;Inicial;lunes;09:00;10:00;confirmada;2022-09-01 10:00:00
+23456789B;Luis Pérez;;Inicial;1;09:00;10:00;confirmada;2022-09-01 10:05:00
+34567890C;Marta Díaz;Yoga;Inicial;2;11:00;09:30;confirmada;2022-09-01 10:10:00
