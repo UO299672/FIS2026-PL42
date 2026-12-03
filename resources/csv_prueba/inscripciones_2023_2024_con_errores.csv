@@ -1,0 +1,14 @@
+dni_nie;nombre;actividad;nivel;dia;hora_inicio;hora_fin;estado;fecha_solicitud
+12345678A;Ana García;Natación;Inicial;1;09:00;10:00;confirmada;2023-08-26 10:00:00
+23456789B;Luis Pérez;Natación;Inicial;1;09:00;10:00;confirmada;2023-08-26 10:05:00
+45678901D;;Yoga;Inicial;2;09:30;11:00;confirmada;2023-08-27 09:00:00
+56789012E;Lucía Gómez;Yoga;Inicial;2;9:30;11:00;confirmada;2023-08-27 09:10:00
+67890123F;Carlos Vega;Pilates;Intermedio;4;19:00;18:00;confirmada;2023-08-28 08:00:00
+78901234G;Elena Mora;Pilates;Intermedio;4;18:00;19:00;confirmada;28/08/2023
+89012345H;Jorge Ramos;Tenis;Inicial;8;09:00;10:30;confirmada;2023-09-01 10:00:00
+X1234567L;Sofía Müller;Tenis;Inicial;6;09:00;10:30;pendiente;2023-09-01 10:05:00
+12345678A;Ana García;Spinning;;1;19:00;20:00;confirmada
+12345678A;Ana García;Natación;Inicial;1;09:00;10:00;confirmada;2023-09-02 09:00:00
+34567890C;Marta Díaz;Baloncesto;;2;19:00;21:00;confirmada;2023-09-03 10:00:00
+;Persona Sin Dni;Yoga;Inicial;9;10:00;10:00;confirmada;2023-13-40 10:00:00
+12345678A;Ana García;Natación;Inicial;1;09:00;10:00;cancelada;2023-09-04 09:00:00

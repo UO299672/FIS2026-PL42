@@ -49,7 +49,7 @@ def main():
         print("7. Consultar actividades e inscripciones")
         print("8. Asignar una instalación a una actividad")
         print("9. Consultar la demanda por día y franja horaria")
-        print("10. Validar un fichero CSV de inscripciones")
+        print("10. Importar inscripciones desde un fichero CSV")
         print("0. Salir")
 
         choice = input("Seleccione una opción: ").strip()
@@ -101,9 +101,9 @@ def main():
                 print(f"Error en la consulta de demanda: {e}")
         elif choice == '10':
             try:
-                importacionView().run()
+                importacionView(DB_PATH).run()
             except Exception as e:
-                print(f"Error en la validación del fichero CSV: {e}")
+                print(f"Error en la importación del fichero CSV: {e}")
         elif choice == '0':
             print("Saliendo del programa...\n")
             break

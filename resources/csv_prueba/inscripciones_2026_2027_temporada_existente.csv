@@ -1,0 +1,9 @@
+dni_nie;nombre;actividad;nivel;dia;hora_inicio;hora_fin;estado;fecha_solicitud
+12345678A;Ana García;Natación;Inicial;1;09:00;10:00;confirmada;2026-08-26 10:00:00
+45678901D;Pablo Ruiz;Natación;Inicial;1;09:00;10:00;confirmada;2026-08-26 10:15:00
+56789012E;Lucía Gómez;Natación;Inicial;1;09:00;10:00;en espera;2026-11-01 10:00:00
+67890123F;Carlos Vega;Yoga;Avanzado;6;10:00;12:00;confirmada;2026-11-01 10:05:00
+11111114W;Nuria Campos;Yoga;Avanzado;6;10:00;12:00;confirmada;2026-11-01 10:10:00
+11111114W;Nuria Campos;Natación;Avanzado;2;18:00;19:00;confirmada;2026-11-01 10:15:00
+22222225V;Hugo Sanz;Pilates;Intermedio;4;18:00;19:00;cancelada;2026-11-01 10:20:00
+33333336U;Iván Ruiz;Tenis;Inicial;6;25:00;10:30;confirmada;2026-11-02 09:00:00
