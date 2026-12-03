@@ -29,7 +29,9 @@ proyecto
     ├── recibos/            11. Consulta de recibos emitidos
     ├── ajuste/             12. Modificación y cancelación de actividades
     ├── ingresos/           13. Consulta de ingresos
-    ├── resultados/         14. Importación del fichero de resultados del banco
+    ├── demanda/            14. Consultar la demanda por día y franja horaria
+    ├── importacion/        15. Importar inscripciones desde un fichero CSV
+    ├── resultados/         16. Importación del fichero de resultados del banco
     ├── lista_espera/       Lógica de la lista de espera (compartida)
     └── util/               Acceso a datos, rutas, validaciones y excepciones
 ```
@@ -94,7 +96,9 @@ python -m src.main
 | 11 | Consultar los recibos emitidos con filtros |
 | 12 | Modificar o cancelar una actividad |
 | 13 | Consultar los ingresos por actividad |
-| 14 | Importar el fichero de resultados que devuelve el banco |
+| 14 | Consultar la demanda por día y franja horaria |
+| 15 | Importar inscripciones desde un fichero CSV |
+| 16 | Importar el fichero de resultados que devuelve el banco |
 
 ## Datos de prueba
 
