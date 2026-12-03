@@ -16,7 +16,7 @@ from oferta.ofertaView import ofertaView
 from consulta.consultaView import consultaView
 from asignacion.asignacionView import asignacionView
 from remesa.remesaView import remesaView
-from demanda.demandaView import demandaView
+from comparar_demanda.comparar_demandaView import comparar_demandaView
 from recibos.recibosView import recibosView
 from ajuste.ajusteView import ajusteView
 from ingresos.ingresosView import ingresosView
@@ -113,7 +113,7 @@ def main():
                 print(f"Error en el módulo de remesas: {e}")
         elif choice == '10':
             try:
-                demandaView().run()
+                comparar_demandaView(DB_PATH).run()
             except Exception as e:
                 print(f"Error en módulo de análisis de demanda: {e}")
         elif choice == '11':
