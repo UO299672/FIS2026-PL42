@@ -20,8 +20,13 @@ class ajusteModel:
     def __init__(self, db_path=DEFAULT_DB_PATH):
         self.db = Database(db_path)
 
-    def listar_actividades(self):
-        """Lista todas las actividades (activas y canceladas) para gestión."""
+    def obtener_categorias(self):
+        """Devuelve todas las categorías disponibles para el filtro."""
+        query = "SELECT id_categoria, nombre FROM Categoria ORDER BY id_categoria ASC"
+        return self.db.executeQuery(query)
+
+    def listar_actividades(self, id_categoria=None, nivel=None, dia=None):
+        """Lista las actividades (activas y canceladas) aplicando filtros opcionales."""
         query = """
             SELECT
                 a.id_actividad,
@@ -42,9 +47,21 @@ class ajusteModel:
             JOIN Oferta o ON a.id_oferta = o.id_oferta
             JOIN Categoria c ON a.id_categoria = c.id_categoria
             LEFT JOIN Instalacion i ON a.id_instalacion = i.id_instalacion
-            ORDER BY a.estado ASC, a.id_actividad ASC
+            WHERE 1=1
         """
-        return self.db.executeQuery(query)
+        params = []
+        if id_categoria is not None:
+            query += " AND a.id_categoria = ?"
+            params.append(id_categoria)
+        if nivel is not None:
+            query += " AND UPPER(a.nivel) = UPPER(?)"
+            params.append(nivel)
+        if dia is not None:
+            query += " AND a.dia_actividad = ?"
+            params.append(dia)
+
+        query += " ORDER BY a.estado ASC, a.id_actividad ASC"
+        return self.db.executeQuery(query, *params)
 
     def obtener_actividad_por_id(self, id_actividad: int):
         """Obtiene todos los datos actuales de una actividad concreta."""

@@ -92,9 +92,37 @@ class ajusteView:
         print("   MODIFICAR O CANCELAR UNA ACTIVIDAD     ")
         print("==========================================")
 
-        actividades = self.model.listar_actividades()
+        # Filtros opcionales antes de listar actividades
+        print("\n--- FILTROS DE BÚSQUEDA (Opcional: pulse Intro para ver todas) ---")
+        categorias = self.model.obtener_categorias()
+        print("Categorías disponibles:")
+        for c in categorias:
+            print(f"  [{c['id_categoria']}] {c['nombre']}")
+
+        cat_txt = input("Seleccione ID de Categoría (Intro para omitir): ").strip()
+        if cat_txt == "":
+            id_categoria = None
+        elif cat_txt.isdigit():
+            id_categoria = int(cat_txt)
+        else:
+            print("❌ El ID de categoría debe ser numérico.")
+            return
+
+        nivel_txt = input("Seleccione Nivel (ej. Inicial, Intermedio, Avanzado - Intro para omitir): ").strip()
+        nivel = nivel_txt if nivel_txt else None
+
+        dia_txt = input("Seleccione Día de la semana (1=Lun ... 7=Dom - Intro para omitir): ").strip()
+        if dia_txt == "":
+            dia = None
+        elif dia_txt.isdigit() and 1 <= int(dia_txt) <= 7:
+            dia = int(dia_txt)
+        else:
+            print("❌ El día debe ser un número entre 1 y 7.")
+            return
+
+        actividades = self.model.listar_actividades(id_categoria=id_categoria, nivel=nivel, dia=dia)
         if not actividades:
-            print("ℹ️ No hay actividades registradas en el sistema.")
+            print("ℹ️ No hay actividades que coincidan con los filtros seleccionados.")
             return
 
         tabla = []
